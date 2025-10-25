@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400&display=swap');
+
+/* ==== Global Setup ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh; /* Changed for better resizing */
+  width: 100%;
+  background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000000 100%);
+  overflow-y: auto; /* Allow scrolling if content is tall */
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px; /* Add some padding */
+}
+
+/* ==== Animated Background Stars ==== */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  animation: moveStars 60s linear infinite;
+  opacity: 0.5;
+  z-index: -1; /* Make sure it's behind content */
+}
+
+@keyframes moveStars {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+/* ==== NEW: Wrapper for side-by-side columns ==== */
+.page-wrapper {
+  display: flex;
+  flex-wrap: wrap; /* Allows columns to stack on small screens */
+  justify-content: center;
+  align-items: flex-start; /* Aligns boxes to the top */
+  gap: 40px;
+  width: 100%;
+  max-width: 940px; /* (400px + 40px gap + 400px) + padding */
+}
+
+/* ==== MODIFIED: Astro Container ==== */
+.astro-container {
+  position: relative;
+  z-index: 10;
+  
+  /* These flex properties make it work in the wrapper */
+  flex-grow: 1;
+  flex-basis: 400px;
+  max-width: 450px; /* Ensures it doesn't get too wide */
+
+  background: rgba(15, 22, 40, 0.8);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(0, 153, 255, 0.4);
+  animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==== Title ==== */
+.form-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2em;
+  text-align: center;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #00bfff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowText 3s infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 5px #00bfff, 0 0 15px #00bfff; }
+  to { text-shadow: 0 0 10px #ff00ff, 0 0 25px #ff00ff; }
+}
+
+/* ==== Form Elements ==== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #a6c1ee;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 10px #00bfff, 0 0 20px #ff00ff;
+}
+
+/* ==== Birth Date Inputs ==== */
+.birth-date-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ==== Submit Button ==== */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(90deg, #00bfff, #ff00ff);
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 0, 255, 0.8);
+}
+
+/* ==== MODIFIED: Result Area ==== */
+#result {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+  color: #a6c1ee;
+  /* Removed opacity: 0 and animation.
+    The result box is now visible by default. 
+    You can add your own JS logic to show/hide content.
+  */
+}
+
+/* ==== Floating Planets Animation ==== */
+.astro-container::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, #ff00ff 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatPlanet1 6s ease-in-out infinite alternate;
+  opacity: 0.3;
+}
+
+.astro-container::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, #00bfff 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatPlanet2 7s ease-in-out infinite alternate;
+  opacity: 0.4;
+}
+
+@keyframes floatPlanet1 {
+  from { transform: translateY(0); }
+  to { transform: translateY(30px); }
+}
+
+@keyframes floatPlanet2 {
+  from { transform: translateY(0); }
+  to { transform: translateY(-30px); }
+}

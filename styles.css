@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400&display=swap');
+
+/* ==== Global Setup ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh; /* Changed to min-height for footer */
+  width: 100%;
+  background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000000 100%);
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  
+  /* Updated to stack hero and footer */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ==== Animated Background Stars ==== */
+body::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  animation: moveStars 60s linear infinite;
+  opacity: 0.5;
+  z-index: -1;
+}
+
+@keyframes moveStars {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+/* ==== Astro Container (Hero Section) ==== */
+.astro-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 500px; /* Wider for a hero section */
+  background: rgba(15, 22, 40, 0.8);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(0, 153, 255, 0.4);
+  animation: fadeIn 2s ease-in-out;
+  text-align: center; /* Center title, subtitle, and button */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==== Title (Used for Hero Title) ==== */
+.form-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2.5em; /* Made title larger */
+  text-align: center;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #00bfff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowText 3s infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 5px #00bfff, 0 0 15px #00bfff; }
+  to { text-shadow: 0 0 10px #ff00ff, 0 0 25px #ff00ff; }
+}
+
+/* ==== NEW: Hero Subtitle ==== */
+.hero-subtitle {
+  font-size: 16px;
+  color: #a6c1ee;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* ==== Submit Button (Used for Hero Button) ==== */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(90deg, #00bfff, #ff00ff);
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  text-decoration: none; /* Added for <a> tag */
+  font-weight: bold;
+}
+
+.submit-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 0, 255, 0.8);
+}
+
+/* ==== Floating Planets Animation ==== */
+.astro-container::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, #ff00ff 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatPlanet1 6s ease-in-out infinite alternate;
+  opacity: 0.3;
+}
+
+.astro-container::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, #00bfff 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatPlanet2 7s ease-in-out infinite alternate;
+  opacity: 0.4;
+}
+
+@keyframes floatPlanet1 {
+  from { transform: translateY(0); }
+  to { transform: translateY(30px); }
+}
+
+@keyframes floatPlanet2 {
+  from { transform: translateY(0); }
+  to { transform: translateY(-30px); }
+}
+
+
+.footer {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  color: #a6c1ee;
+  font-size: 14px;
+  opacity: 0.7;
+}
