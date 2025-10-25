@@ -142,11 +142,20 @@ astroForm.addEventListener('submit', (e) => {
   const birthMonth = parseInt(document.getElementById('birthMonth').value);
   const birthYear = parseInt(document.getElementById('birthYear').value);
 
-  const res = `✨ Hello ${firstName}! 
-Your Zodiac Sign is ${zodiacSigns[birthMonth - 1]}.
+  const res = `✨ Greetings, ${firstName}! The cosmos has aligned for you... ✨
+
+The celestial map reveals your true sign is "${zodiacSigns[birthMonth - 1]}".
+
+As a ${zodiacSigns[birthMonth - 1]}, your spirit shines with this innate quality:
 ${compliments[birthMonth - 1]}
+
+Your birth year's energy also blesses you with:
 ${victimCompliments[birthYear % victimCompliments.length]}
+
+The universe offers this guidance for your current path:
 ${recommendations[(birthDay * birthMonth) % recommendations.length]}
+
+A glimpse into your future, based on your name's vibration, reveals:
 ${predictions[(firstName.length * lastName.length) % predictions.length]}`;
 
   document.getElementById('result').textContent = res;
